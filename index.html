@@ -12,9 +12,9 @@
   --void:#050508; --glow1:#121521; --glow2:#090a10; --foil:#1e232f;
   --ink1:#1c0a34; --ink2:#5c262a; --ink3:#941c52; --stamp:#7cbc54;
   --paper:#f4f1ea; --paper2:#ebe6da; --black:#0a0a0b; --white:#fff;
-  --kalunga-blue:#0b4fd6; --kalunga-orange:#ff6a00;
-  --fast-yellow:#ffd400; --fast-red:#e30613;
-  --cactus-green:#0a3524; --cactus-deep:#06231a; --gold:#c9a86a;
+  --kalunga-blue:#3c72b4; --kalunga-orange:#ff8400;
+  --fast-yellow:#ffc700; --fast-navy:#11668f; --fast-bronze:#8a704a;
+  --cactus-green:#5c7e2c; --cactus-deep:#243b1b; --cactus-amber:#f5b82b; --gold:#c9a86a;
   --text:#141414; --muted:#55524c; --line:#d8d2c4;
 }
 *{box-sizing:border-box}
@@ -26,13 +26,16 @@ img{max-width:100%;display:block}
 /* ===== HERO STAGE ===== */
 .stage{position:relative;min-height:100svh;background:var(--void);overflow:hidden;display:flex;flex-direction:column}
 .glow{position:absolute;inset:0;background:radial-gradient(ellipse 90% 65% at 50% 38%,var(--glow1) 0%,var(--glow2) 58%,var(--void) 100%);pointer-events:none}
-#cloth{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-#cloth.grabbing{cursor:grabbing}
+.aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.aurora i:nth-child(1){width:54vw;height:54vw;left:-14vw;top:-20vh;background:#3b1d5e;animation:drift 26s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:46vw;height:46vw;right:-12vw;top:4vh;background:#0d4a5e;animation:drift 32s ease-in-out infinite alternate-reverse}
+.aurora i:nth-child(3){width:32vw;height:32vw;left:34vw;bottom:-16vh;background:#6b4423;opacity:.35;animation:drift 38s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4vw,-3vh,0) scale(1.12)}}
+@media(max-width:820px){.aurora i{filter:blur(42px);opacity:.45}}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.44;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E")}
 .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 120% 100% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
-.poster{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at 30% 30%,#2a3040,#12141d 60%,#050508);color:#cfd4e2;font-family:"Courier New",monospace;letter-spacing:.25em;text-align:center;padding:24px}
-.stage.no-webgl #cloth{display:none}
-.stage.no-webgl .poster{display:flex}
+
 .hero-ui{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:22px clamp(18px,4vw,52px) 26px;pointer-events:none;color:#f2f2f0}
 .hero-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:"Courier New",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#b9bdc9}
 .hero-top a{pointer-events:auto;min-height:36px;display:inline-flex;align-items:center;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.4)}
@@ -111,21 +114,23 @@ p{line-height:1.65}
 .mock-shop .side{border-right:1px solid #eee;padding:10px;color:#666;line-height:2}
 .mock-shop .prods{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
 .prod{border:1px solid #eee;padding:8px}
-.prod .thumb{height:44px;background:linear-gradient(135deg,#e8edf7,#cfd9ec);margin-bottom:6px}
+.prod .thumb{height:44px;background:#f4f4f4;border:1px solid #eee;margin-bottom:6px}
 .prod .price{font-weight:900;color:#111}
 .prod .buy{background:var(--kalunga-blue);color:#fff;text-align:center;padding:5px;margin-top:5px;font-weight:700;border-radius:2px}
 /* Fast Shop mock */
-.mock-fast{background:#000;color:#fff;border-bottom:1px solid #222}
+.mock-fast{background:#fff;color:#171a1c;border-bottom:1px solid #ddd}
+.mock-fast .brandbar{background:var(--fast-navy);color:#fff;padding:10px 12px;font-weight:900;letter-spacing:.06em;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.mock-fast .brandbar span:last-child{font-size:12px;font-weight:700;color:#f5f5f7}
 .mock-fast .yellow{background:var(--fast-yellow);color:#000;padding:16px;display:grid;grid-template-columns:1fr 92px;gap:12px;align-items:center}
 .mock-fast .yellow b{font-size:19px;line-height:1.15;display:block}
 .mock-fast .yellow span{font-size:12px;font-weight:700}
-.cam{height:76px;background:#fff;border-radius:8px;position:relative}
-.cam::before{content:"";position:absolute;inset:16px 18px;background:#222;border-radius:50%}
+.cam{height:76px;background:#f0f0f0;border:1px solid #ddd;border-radius:8px;position:relative}
+.cam::before{content:"";position:absolute;inset:16px 18px;background:#171a1c;border-radius:50%}
 .cam::after{content:"";position:absolute;top:8px;left:10px;width:18px;height:8px;background:#bbb;border-radius:2px}
 .mock-fast .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
-.mock-fast .cell{background:#171717;padding:12px;line-height:1.5}
+.mock-fast .cell{background:#f5f5f7;padding:12px;line-height:1.5}
 .mock-fast .cell b{display:block;font-size:14px}
-.mock-fast .cell span{color:#aaa;font-size:12px}
+.mock-fast .cell span{color:#707070;font-size:12px}
 /* Landing partners */
 .mock-land{background:#101014;color:#fff;border-bottom:1px solid #222;padding:16px;display:grid;gap:10px}
 .brand-row{display:flex;gap:10px}
@@ -143,12 +148,14 @@ p{line-height:1.65}
 .wf.cols div{border:1.5px solid #999;background:#f5f5f5;height:52px;padding:6px}
 .wf.cols i{display:block;width:16px;height:16px;border:1.5px solid #999;border-radius:50%;margin-bottom:5px}
 /* Cactus final mock */
-.mock-cactus{background:var(--cactus-deep);color:#f3ead6;border-bottom:1px solid #000;padding:18px}
+.mock-cactus{background:var(--cactus-deep);color:#eef2ec;border-bottom:1px solid #000;padding:18px}
 .mock-cactus .serif{font-family:Georgia,'Times New Roman',serif;font-size:22px;color:var(--gold);line-height:1.2}
-.mock-cactus p{color:#cfe0d4;font-size:12px;line-height:1.6;margin:8px 0 12px}
+.mock-cactus p{color:#dfe8dc;font-size:12px;line-height:1.6;margin:8px 0 12px}
 .phones{display:flex;gap:10px;margin-top:12px}
-.phone{flex:1;max-width:110px;height:150px;border:2px solid var(--gold);border-radius:14px;background:#0d4a30;padding:10px 8px;font-size:10px;color:#e9f2e4;line-height:1.5}
+.phone{flex:1;max-width:110px;height:150px;border:2px solid var(--gold);border-radius:14px;background:#5c7e2c;padding:10px 8px;font-size:10px;color:#fff;line-height:1.5}
 .phone b{color:var(--gold);display:block;font-size:11px;margin-bottom:4px}
+
+.case,.mock-cactus{--gold:#f5b82b}
 
 /* ===== CASE STUDY ===== */
 .case{background:var(--cactus-deep);color:#eef3ec}
@@ -160,13 +167,13 @@ p{line-height:1.65}
 .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .sw{height:74px;padding:8px;font-size:11px;font-weight:700;display:flex;align-items:flex-end}
 .type-serif{font-family:Georgia,serif;font-size:30px;color:#fff;line-height:1.2}
-.type-sans{font-size:15px;color:#cfe0d4;line-height:1.7;margin-top:12px}
+.type-sans{font-size:15px;color:#dfe8dc;line-height:1.7;margin-top:12px}
 .steps{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .step{border-top:3px solid var(--gold);padding-top:12px}
 .step b{display:block;color:#fff;margin-bottom:6px}
-.step p{margin:0;color:#c4d4c8;font-size:14px}
+.step p{margin:0;color:#dfe8dc;font-size:14px}
 .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
-.svc div{background:#0d2f21;border:1px solid rgba(255,255,255,.12);padding:16px;font-size:14px;color:#dce9dd;line-height:1.55}
+.svc div{background:#2e4a22;border:1px solid rgba(255,255,255,.12);padding:16px;font-size:14px;color:#eef2ec;line-height:1.55}
 .svc b{display:block;color:var(--gold);margin-bottom:5px}
 
 /* ===== SKILLS ===== */
@@ -224,7 +231,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .contact-row a{transition:transform var(--dur-s) var(--ease-out),background-color var(--dur-s) var(--ease-out),color var(--dur-s) var(--ease-out),border-color var(--dur-s) var(--ease-out)}
 .contact-row a:hover{transform:translateY(-2px)}
 .contact-row a:active{transform:translateY(0) scale(.98)}
-.contact-row a.solid:hover{background:#ff7d1a}
+.contact-row a.solid:hover{background:#ffa040}
 .sw{transition:transform var(--dur-s) var(--ease-out)}
 .sw:hover{transform:translateY(-2px)}
 .phone{transition:transform var(--dur-s) var(--ease-out)}
@@ -244,8 +251,7 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 <!-- HERO -->
 <header class="stage" id="stage">
   <div class="glow"></div>
-  <canvas id="cloth" aria-label="Tecido holográfico interativo com o nome Fabiano Soares"></canvas>
-  <div class="poster">FABIANO SOARES<br>WEB DESIGNER SÊNIOR<br>UI DESIGNER</div>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="grain"></div>
   <div class="vignette"></div>
   <div class="hero-ui">
@@ -356,6 +362,7 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
       <article class="card">
         <div class="mock mock-fast" aria-hidden="true">
+          <div class="brandbar"><span>FAST SHOP</span><span>Ofertas</span></div>
           <div class="yellow"><div><b>Câmera instantânea</b><span>Banner com oferta de cashback</span></div><div class="cam"></div></div>
           <div class="row">
             <div class="cell"><b>Ar-condicionado</b><span>Peça de campanha</span></div>
@@ -469,10 +476,10 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
       <div class="case-box">
         <h3>Paleta do case</h3>
         <div class="swatches">
-          <div class="sw" style="background:#06231a;color:#c9a86a">Verde profundo</div>
-          <div class="sw" style="background:#0a3524;color:#fff">Verde</div>
-          <div class="sw" style="background:#c9a86a;color:#000">Dourado</div>
-          <div class="sw" style="background:#f4f1ea;color:#000">Claro</div>
+          <div class="sw" style="background:#243b1b;color:#f5b82b">Verde profundo</div>
+          <div class="sw" style="background:#5c7e2c;color:#fff">Verde</div>
+          <div class="sw" style="background:#f5b82b;color:#243b1b">Dourado</div>
+          <div class="sw" style="background:#eef2ec;color:#243b1b">Claro</div>
         </div>
       </div>
       <div class="case-box">
@@ -528,225 +535,6 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
     entries.forEach(function(en){var a=en.isIntersecting?byId[en.target.id]:null;if(a){links.forEach(function(l){l.classList.remove('active');});a.classList.add('active');}});
   },{rootMargin:'-40% 0px -55% 0px'});
   secs.forEach(function(s){io2.observe(s);});
-})();
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
-<script>
-(function(){
-  var stage=document.getElementById('stage'), canvas=document.getElementById('cloth');
-  function webglOK(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')));}catch(e){return false;}}
-  if(!window.THREE||!webglOK()){stage.classList.add('no-webgl');return;}
-
-  /* ---- foil texture: Courier New, 30px caps ---- */
-  var tc=document.createElement('canvas'); tc.width=1024; tc.height=1024;
-  var g=tc.getContext('2d');
-  g.fillStyle='#1e232f'; g.fillRect(0,0,1024,1024);
-  var inks=['#1c0a34','#5c262a','#941c52'];
-  var lines=['FABIANO SOARES','WEB DESIGNER','UI DESIGNER','E-COMMERCE','LANDING PAGES','KALUNGA','FAST SHOP','KALENDAE','CACTUS GAMING','FIGMA HTML CSS','SAO PAULO','PORTFOLIO'];
-  g.font='700 30px "Courier New", monospace'; g.textBaseline='top';
-  for(var y=0,i=0;y<1024;y+=64){
-    for(var x=-40;x<1024;x+=430,i++){
-      g.save(); g.globalAlpha=0.76+((i*37)%7)*0.01; g.fillStyle=inks[i%3];
-      g.fillText(lines[i%lines.length], x+((y/64)%2)*60, y+14); g.restore();
-    }
-  }
-  g.globalAlpha=0.9; g.strokeStyle='#7cbc54'; g.lineWidth=3;
-  for(var s=0;s<8;s++){var sx=80+((s*173)%880), sy=70+((s*251)%880); g.strokeRect(sx,sy,54,38); g.fillStyle='#7cbc54'; g.font='700 16px "Courier New", monospace'; g.fillText('FS',sx+14,sy+11);}
-  var tex=new THREE.CanvasTexture(tc); tex.wrapS=tex.wrapT=THREE.RepeatWrapping; tex.anisotropy=4;
-
-  var renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-  var scene=new THREE.Scene();
-  var camera=new THREE.PerspectiveCamera(32,1,0.1,100);
-
-  var uniforms={ map:{value:tex}, uTime:{value:0} };
-  var mat=new THREE.ShaderMaterial({
-    uniforms:uniforms, side:THREE.DoubleSide, transparent:true,
-    vertexShader:[
-      'varying vec2 vUv; varying vec3 vN; varying vec3 vV; varying vec3 vWp;',
-      'void main(){ vUv=uv; vN=normalize(normalMatrix*normal); vec4 mv=modelViewMatrix*vec4(position,1.0); vV=normalize(-mv.xyz); vWp=mv.xyz; gl_Position=projectionMatrix*mv; }'
-    ].join('\n'),
-    fragmentShader:[
-      'uniform sampler2D map; uniform float uTime;',
-      'varying vec2 vUv; varying vec3 vN; varying vec3 vV; varying vec3 vWp;',
-      'vec3 wash(float t){',
-      '  vec3 c1=vec3(0.11,0.04,0.20); vec3 c2=vec3(0.36,0.15,0.16); vec3 c3=vec3(0.58,0.11,0.32); vec3 c4=vec3(0.13,0.35,0.65);',
-      '  vec3 col=mix(c1,c2,smoothstep(0.0,0.38,t)); col=mix(col,c3,smoothstep(0.38,0.72,t)); col=mix(col,c4,smoothstep(0.72,1.0,t)); return col; }',
-      'void main(){',
-      '  vec4 print=texture2D(map, vUv);',
-      '  float ndv=clamp(dot(normalize(vN), normalize(vV)),0.0,1.0);',
-      '  float fres=pow(1.0-ndv,2.4);',
-      '  float band=sin((vUv.x*3.1+vUv.y*2.3+fres*2.6)*3.14159);',
-      '  float t1=fract(0.5+0.5*band); float t2=fract(t1+0.33); float t3=fract(t1+0.66);',
-      '  vec3 holo=(wash(t1)+wash(t2)+wash(t3))/3.0;',
-      '  float film=sin(fres*22.0+uTime*0.15)*0.5+0.5;',
-      '  vec3 foil=vec3(0.118,0.137,0.184);',
-      '  vec3 col=mix(foil, print.rgb, 0.80);',
-      '  col+=holo*0.06; col+=holo*fres*0.55; col+=vec3(0.49,0.74,0.33)*film*fres*0.10;',
-      '  float glint=pow(max(dot(reflect(-normalize(vec3(0.4,0.7,0.6)),normalize(vN)),normalize(vV)),0.0),48.0);',
-      '  col+=vec3(1.0)*glint*0.7;',
-      '  gl_FragColor=vec4(col,1.0); }'
-    ].join('\n')
-  });
-
-  var N=42, W=3.4, H=2.35, count=N*N;
-  var geo=new THREE.PlaneGeometry(W,H,N-1,N-1);
-  var posAttr=geo.attributes.position;
-  var cur=new Float32Array(count*3), prev=new Float32Array(count*3), orig=new Float32Array(count*3);
-
-  /* frame one already draped: 11 summed waves */
-  var waves=[];
-  for(var w=0;w<11;w++){waves.push([1.7+w*0.83, 1.3+w*0.61, 0.055+0.028*Math.sin(w*1.7), w*1.93]);}
-  function drapeZ(u,v){
-    var z=0; for(var k=0;k<11;k++){var wv=waves[k]; z+=Math.sin(u*wv[0]+v*wv[1]+wv[3])*wv[2];}
-    z+=Math.cos(u*2.2-0.6)*0.10*(1-Math.abs(v)*0.4);
-    return z;
-  }
-  function resetCloth(){
-    for(var j=0;j<N;j++)for(var i2=0;i2<N;i2++){
-      var idx=j*N+i2, u=(i2/(N-1))*2-1, v=(j/(N-1))*2-1;
-      var x=u*W/2, y=-v*H/2, z=drapeZ(u,v);
-      cur[idx*3]=x; cur[idx*3+1]=y; cur[idx*3+2]=z;
-      prev[idx*3]=x; prev[idx*3+1]=y; prev[idx*3+2]=z;
-      orig[idx*3]=x; orig[idx*3+1]=y; orig[idx*3+2]=z;
-    }
-    syncGeo();
-  }
-  function syncGeo(){
-    for(var i3=0;i3<count;i3++){posAttr.setXYZ(i3,cur[i3*3],cur[i3*3+1],cur[i3*3+2]);}
-    posAttr.needsUpdate=true; geo.computeVertexNormals();
-  }
-  var mesh=new THREE.Mesh(geo,mat); scene.add(mesh);
-
-  /* constraints */
-  var cons=[], rest=[];
-  function addC(a,b){cons.push(a,b); var dx=orig[a*3]-orig[b*3],dy=orig[a*3+1]-orig[b*3+1],dz=orig[a*3+2]-orig[b*3+2]; rest.push(Math.sqrt(dx*dx+dy*dy+dz*dz));}
-  for(var j2=0;j2<N;j2++)for(var i4=0;i4<N;i4++){var id=j2*N+i4; if(i4<N-1)addC(id,id+1); if(j2<N-1)addC(id,id+N);}
-  var consArr=new Int32Array(cons), nCons=rest.length;
-
-  /* camera orbit state */
-  var az=0.25, pol=0.12, tAz=0.25, tPol=0.12, dist=5.4, tDist=5.4;
-  function placeCamera(t){
-    az+=(tAz-az)*0.084; pol+=(tPol-pol)*0.084; dist+=(tDist-dist)*0.084;
-    var bobY=Math.sin(t*(Math.PI*2/70))*0.09;
-    camera.position.set(Math.sin(az)*Math.cos(pol)*dist, Math.sin(pol)*dist+bobY, Math.cos(az)*Math.cos(pol)*dist);
-    camera.lookAt(0,0,0);
-  }
-
-  /* grab state */
-  var grabbing=false, grabI=-1, grabJ=-1, grabPlane=new THREE.Plane(), grabTarget=new THREE.Vector3(), lastTarget=new THREE.Vector3(), grabVel=new THREE.Vector3(), hasTarget=false;
-  var ray=new THREE.Raycaster(), ptr=new THREE.Vector2();
-  var orbitDrag=false, lastPX=0, lastPY=0, lastTap=0, downTime=0;
-
-  function setPtr(e){var r=canvas.getBoundingClientRect(); ptr.x=((e.clientX-r.left)/r.width)*2-1; ptr.y=-((e.clientY-r.top)/r.height)*2+1;}
-  function planePoint(out){
-    ray.setFromCamera(ptr,camera);
-    return ray.ray.intersectPlane(grabPlane,out);
-  }
-  canvas.addEventListener('pointerdown',function(e){
-    var now=performance.now();
-    if(now-lastTap<300){resetCloth(); tAz=0.25; tPol=0.12; tDist=5.4; lastTap=0; return;}
-    lastTap=now; downTime=now;
-    canvas.setPointerCapture(e.pointerId);
-    lastPX=e.clientX; lastPY=e.clientY;
-    if(e.button===2||e.altKey){orbitDrag=true; return;}
-    setPtr(e); ray.setFromCamera(ptr,camera);
-    var hits=ray.intersectObject(mesh);
-    var pnt;
-    if(hits.length){pnt=hits[0].point;}else{
-      var nrm=new THREE.Vector3(); camera.getWorldDirection(nrm);
-      grabPlane.setFromNormalAndCoplanarPoint(nrm,new THREE.Vector3(0,0,0));
-      pnt=new THREE.Vector3(); if(!planePoint(pnt))return;
-    }
-    /* nearest particle */
-    var best=1e9, bi=0;
-    for(var i5=0;i5<count;i5++){var dx=cur[i5*3]-pnt.x,dy=cur[i5*3+1]-pnt.y,dz=cur[i5*3+2]-pnt.z,d=dx*dx+dy*dy+dz*dz; if(d<best){best=d;bi=i5;}}
-    grabI=bi%N; grabJ=Math.floor(bi/N);
-    var nrm2=new THREE.Vector3(); camera.getWorldDirection(nrm2);
-    grabPlane.setFromNormalAndCoplanarPoint(nrm2,pnt);
-    grabTarget.copy(pnt); lastTarget.copy(pnt); grabVel.set(0,0,0); hasTarget=true; grabbing=true;
-    canvas.classList.add('grabbing');
-  });
-  canvas.addEventListener('pointermove',function(e){
-    if(orbitDrag){tAz-=(e.clientX-lastPX)*0.005*0.30*3.3; tPol+=(e.clientY-lastPY)*0.005*0.30*3.3; tPol=Math.max(-0.6,Math.min(0.6,tPol)); lastPX=e.clientX; lastPY=e.clientY; return;}
-    if(!grabbing)return;
-    setPtr(e); var p=new THREE.Vector3();
-    if(planePoint(p)){grabVel.copy(p).sub(lastTarget); lastTarget.copy(grabTarget); grabTarget.copy(p); hasTarget=true;}
-  });
-  function endGrab(){
-    if(grabbing){
-      /* flick on release: momentum into previous positions */
-      for(var dj=-2;dj<=2;dj++)for(var di=-2;di<=2;di++){
-        var ii=grabI+di, jj=grabJ+dj; if(ii<0||jj<0||ii>=N||jj>=N)continue;
-        var wgt=Math.exp(-(di*di+dj*dj)/(2*1.2*1.2)), id2=(jj*N+ii)*3;
-        prev[id2]-=grabVel.x*wgt*0.9; prev[id2+1]-=grabVel.y*wgt*0.9; prev[id2+2]-=grabVel.z*wgt*0.9;
-      }
-    }
-    grabbing=false; orbitDrag=false; canvas.classList.remove('grabbing');
-  }
-  canvas.addEventListener('pointerup',endGrab);
-  canvas.addEventListener('pointercancel',endGrab);
-  canvas.addEventListener('contextmenu',function(e){e.preventDefault();});
-  canvas.addEventListener('wheel',function(e){e.preventDefault(); tDist=Math.max(2.8,Math.min(8.8,tDist+e.deltaY*0.004));},{passive:false});
-
-  function step(){
-    var i, idx;
-    for(i=0;i<count;i++){
-      idx=i*3;
-      var x=cur[idx],y=cur[idx+1],z=cur[idx+2];
-      var vx=(x-prev[idx])*0.972, vy=(y-prev[idx+1])*0.972, vz=(z-prev[idx+2])*0.972;
-      prev[idx]=x; prev[idx+1]=y; prev[idx+2]=z;
-      cur[idx]=x+vx+(orig[idx]-x)*0.0016;
-      cur[idx+1]=y+vy+(orig[idx+1]-y)*0.0016;
-      cur[idx+2]=z+vz+(orig[idx+2]-z)*0.0016;
-    }
-    if(grabbing&&hasTarget){
-      for(var dj=-2;dj<=2;dj++)for(var di=-2;di<=2;di++){
-        var ii=grabI+di, jj=grabJ+dj; if(ii<0||jj<0||ii>=N||jj>=N)continue;
-        var wgt=Math.exp(-(di*di+dj*dj)/(2*1.2*1.2)), id2=(jj*N+ii)*3;
-        var l=0.31*wgt;
-        cur[id2]+=(grabTarget.x-cur[id2])*l;
-        cur[id2+1]+=(grabTarget.y-cur[id2+1])*l;
-        cur[id2+2]+=(grabTarget.z-cur[id2+2])*l;
-      }
-    }
-    for(var pass=0;pass<6;pass++){
-      for(var c=0;c<nCons;c++){
-        var a=consArr[c*2]*3, b=consArr[c*2+1]*3;
-        var dx=cur[b]-cur[a], dy=cur[b+1]-cur[a+1], dz=cur[b+2]-cur[a+2];
-        var d=Math.sqrt(dx*dx+dy*dy+dz*dz)||0.0001, diff=(d-rest[c])/d*0.22;
-        var ox=dx*diff*0.5, oy=dy*diff*0.5, oz=dz*diff*0.5;
-        cur[a]+=ox; cur[a+1]+=oy; cur[a+2]+=oz;
-        cur[b]-=ox; cur[b+1]-=oy; cur[b+2]-=oz;
-      }
-    }
-  }
-
-  function resize(){
-    var w=stage.clientWidth, h=stage.clientHeight;
-    renderer.setSize(w,h,false);
-    camera.aspect=w/h; camera.updateProjectionMatrix();
-  }
-  window.addEventListener('resize',resize);
-  resetCloth(); resize(); placeCamera(0);
-
-  var hidden=false;
-  document.addEventListener('visibilitychange',function(){hidden=document.hidden;});
-  var last=performance.now(), acc=0, STEP=1000/60;
-  function frame(now){
-    requestAnimationFrame(frame);
-    if(hidden){last=now; return;}
-    var dt=now-last; last=now; if(dt>250)dt=250; acc+=dt;
-    var n=0;
-    while(acc>=STEP&&n<3){step(); acc-=STEP; n++;}
-    if(n===3)acc=0;
-    tAz+=0.00006*16.7;
-    uniforms.uTime.value=now/1000;
-    placeCamera(now/1000);
-    syncGeo();
-    renderer.render(scene,camera);
-  }
-  requestAnimationFrame(frame);
 })();
 </script>
 </body>
